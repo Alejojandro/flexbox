@@ -1,0 +1,68 @@
+.padre{ /*La caja flexible se define en la caja padre que define a las cajas hijo*/
+    background-color: cyan;
+    padding: 10px;
+    display: flex; /*La caja se ajusta al tamaño que posee la pagina*/
+    /*flex-direction: row;*/
+    flex-direction: row-reverse; /*El row ordena las cajas dentro del padre, el row reverse lo ordena al reves*/
+    /*flex-direction: column;*/ /*Ordena en columnas de forma ordenada y colum-reverse de mayor a menor*/
+    height: 500px; /*En column normal se ordena pegandose al techo en reverse se apega al piso de la caja cuando hay un height definido*/
+    /*flex-wrap: nowrap;*/ /*Respeta el tamño de cada caja  y la envia a su fila por debajo*/
+    flex-wrap: wrap-reverse; /*envia las cajas ya no hacia abajo si no hacia arriba*/
+    /*Se pueden combinar el flex direction y el flex wrap para respetar las cajas*/
+    /*flex-grow: 500PX; expresa el crecimiento de cajas*/
+    /*justify-content: center;*/ /*organiza el contenido de la caja padre con respecto a su eje horizontal, flex start los ubuica al inicio de la pagina y el end los envia al final*/
+    justify-content: center; /*El space bettwen comparte espacio entre cajas, y el space around comparte el spacio alrededor de la caja*/
+    /*Estos justify son mas utiles en filas pues en columnas usamos*/
+    align-items: center; /*organiza columnas que tienen las mismas prop de justify se pueden coombinar*/
+    /*Jugar Flex Froggy despues*/
+}
+.padre .cajahijo{ /*Segunda notacion que dice a que padre pertenece la caja hijo*/
+    background-color: salmon;
+    margin: 5px;
+    border: 2px;
+    border-style: dotted;
+    border-color: black;
+    color: springgreen;
+    font-size: 25px;
+    width: 150px;
+    height: 200px;
+}
+*{margin: 5px;}
+.padre-grid{
+    background-color: crimson;
+    padding: 10px;
+    display: grid;
+    /*grid-template-columns establece un esqueleto de cajas en columnas, y con grid-template-rows establece la cantidad de filas*/
+    grid-template-columns: 1fr 1fr 1fr; /*fr establece el numero de columnas*/
+    grid-template-rows: 1fr 4fr 1fr; /*fr establece el numero de filas y el numero que esta junto a fr
+    establece el tamaño que tendra su fila o columna*/
+    text-align: center;
+}
+.padre-grid .a{
+    background-color: violet;
+    border: 2px;
+    border-style: dotted;
+    grid-column: 1/4; /*grid-column permite ordenarle a una caja que ocupe de un espacio x a un y dentro de la caja padre 
+    ej x/y y grid-row es similar solo que en filas*/
+    grid-row: 1/2;
+    font-size: 30px;
+}
+.padre-grid .b{
+    background-color: blueviolet;
+    grid-column: 1/2;
+    grid-template-rows: 2/2.5;
+    font-size: 10px;
+}
+.padre-grid .c{
+    background-color: springgreen;
+    font-size: 10px;
+}
+.padre-grid .d{
+    background-color: gainsboro;
+    font-size: 10px;
+}
+.padre-grid .e{
+    background-color: tomato;
+    grid-column: -4/-1;
+    font-size: 30px;
+}
